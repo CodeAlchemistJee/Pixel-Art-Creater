@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Art Creator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Pixel Art Creator</h1>
+    <p>Click or drag on the canvas to draw your pixel art</p>
+  </header>
+
+  <main class="workspace">
+    
+    <section class="toolbar" aria-label="Drawing Controls">
+     
+      <div class="control-group">
+        <label for="gridSize">Grid Size</label>
+        <select id="gridSize">
+          <option value="16" selected>16 × 16</option>
+          <option value="24">24 × 24</option>
+          <option value="32">32 × 32</option>
+          <option value="48">48 × 48</option>
+          <option value="64">64 × 64</option>
+        </select>
+      </div>
+
+      
+      <div class="control-group">
+        <label for="colorPicker">Color</label>
+        <div class="color-row">
+          <input type="color" id="colorPicker" value="#1e293b" />
+          <span id="colorValue">#1e293b</span>
+        </div>
+      </div>
+
+      
+      <div class="control-group">
+        <label>Presets</label>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch" data-color="#1e293b" style="background:#1e293b" title="Charcoal"></button>
+          <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+          <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" title="Red"></button>
+          <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" title="Orange"></button>
+          <button type="button" class="swatch" data-color="#eab308" style="background:#eab308" title="Yellow"></button>
+          <button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" title="Green"></button>
+          <button type="button" class="swatch" data-color="#3b82f6" style="background:#3b82f6" title="Blue"></button>
+          <button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" title="Purple"></button>
+        </div>
+      </div>
+
+      
+      <div class="control-group">
+        <label>Tools</label>
+        <div class="button-row">
+          <button type="button" id="pencilBtn" class="tool-btn active">Pencil</button>
+          <button type="button" id="eraserBtn" class="tool-btn">Eraser</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="control-group">
+        <label>Actions</label>
+        <div class="button-row">
+          <button type="button" id="undoBtn">Undo</button>
+          <button type="button" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Grid Lines Toggle -->
+      <div class="control-group checkbox-group">
+        <label>
+          <input type="checkbox" id="gridLinesToggle" checked />
+          Show Grid Lines
+        </label>
+      </div>
+
+      <!-- Export -->
+      <div class="control-group">
+        <button type="button" id="exportBtn" class="primary-btn">Download PNG</button>
+      </div>
+    </section>
+
+    <!-- Pixel Canvas Container -->
+    <section class="canvas-wrapper">
+      <div id="grid" class="pixel-grid show-lines"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
